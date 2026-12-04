@@ -1,0 +1,17 @@
+{
+    "id":  "risems-ex-amm",
+    "name":  "Advanced Metadata Manager",
+    "version":  "0.1.2.0",
+    "apiVersion":  1,
+    "entry":  "risems-ex-amm.dll",
+    "provider":  "Rise.Amm.AmmProvider",
+    "glyph":  "E8F1",
+    "files":  {
+                  "CommunityToolkit.WinUI.Controls.Segmented.dll":  "FD8478E233DD84A843062128613E357618E51FACA3BB626EF269C89C3CD41059",
+                  "convert.ico":  "95AD15197516495DF133179108EF4559F6BEEC6B18526203E700E24C5905A69A",
+                  "properties.ico":  "357AD0780E271ABDDB7EE2F1147D18D4697FF5410C215E042CD8382F12D191A7",
+                  "risems-ex-amm.dll":  "1BA49738DC3BC7C6FEFC09E44BCE19CA087BB3E42166866431BE7EEAA93C0426",
+                  "risems_ex_contracts.dll":  "5555002D47F378AB5AE10A6B0446DD9FFBF4E360CC22AED6883303CFDA3E39D9",
+                  "TagLibSharp.dll":  "DAD93B152D55CF6A58B2037BCF9DD34B45D87761FE5ED61A232B3D4641D2A5D3"
+              }
+}
