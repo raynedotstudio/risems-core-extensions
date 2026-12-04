@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\Rise-Media-Player\Directory.Build.props" />
   <PropertyGroup>
     <RootNamespace>Rise.Amm</RootNamespace>
     <AssemblyName>risems-ex-amm</AssemblyName>
@@ -7,13 +8,13 @@
     <InternalsVisibleTo Include="Rise.Tests" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\risems_ex_contracts\risems_ex_contracts.csproj" />
+    <ProjectReference Include="..\..\Rise-Media-Player\risems_ex_contracts\risems_ex_contracts.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="CommunityToolkit.Mvvm" />
-    <PackageReference Include="CommunityToolkit.WinUI.Controls.Segmented" />
-    <PackageReference Include="Microsoft.WindowsAppSDK" />
-    <PackageReference Include="TagLibSharp" Private="true" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.Segmented" Version="8.2.251219" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+    <PackageReference Include="TagLibSharp" Version="2.3.0" Private="true" />
   </ItemGroup>
   <Target Name="PackageRisex" AfterTargets="Build">
     <PropertyGroup>
@@ -29,6 +30,7 @@
     </ItemGroup>
     <Copy SourceFiles="@(RisexFiles)" DestinationFolder="$(RisexStaging)" SkipUnchangedFiles="true" Condition="Exists('%(RisexFiles.FullPath)')" />
     <Copy SourceFiles="manifest.json" DestinationFolder="$(RisexStaging)" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\tools\Sign-Risex.ps1&quot; -StagingDirectory &quot;$(RisexStaging.TrimEnd('\'))&quot;" />
     <MakeDir Directories="$(MSBuildProjectDirectory)\dist" />
     <Delete Files="$(RisexFile)" />
     <ZipDirectory SourceDirectory="$(RisexStaging)" DestinationFile="$(RisexFile)" />

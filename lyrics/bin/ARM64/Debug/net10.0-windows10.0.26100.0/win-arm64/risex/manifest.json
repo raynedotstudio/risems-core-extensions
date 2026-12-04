@@ -1,0 +1,14 @@
+{
+    "id":  "risems-ex-lyrics",
+    "name":  "Lyrics",
+    "version":  "0.1.0.1",
+    "apiVersion":  1,
+    "entry":  "risems_ex_lyrics.dll",
+    "provider":  "Rise.Lyrics.LyricsProvider",
+    "glyph":  "E8D6",
+    "files":  {
+                  "risems_ex_contracts.dll":  "61ADDCA5C5C4AE69127164EF80FFAA493F8AEAEF5E3DC3BC84793494E36172A1",
+                  "risems_ex_lyrics.dll":  "89CC4AF3FA5A664380DA7D588D02CD6BA7345D5EE5ADAB1837ED9EC959C9152A",
+                  "TagLibSharp.dll":  "DAD93B152D55CF6A58B2037BCF9DD34B45D87761FE5ED61A232B3D4641D2A5D3"
+              }
+}

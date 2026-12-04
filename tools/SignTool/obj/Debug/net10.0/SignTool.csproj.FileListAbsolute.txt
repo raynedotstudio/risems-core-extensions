@@ -1,0 +1,17 @@
+C:\git\Rise Media\risems-core-extensions\tools\SignTool\bin\Debug\net10.0\SignTool.exe
+C:\git\Rise Media\risems-core-extensions\tools\SignTool\bin\Debug\net10.0\SignTool.deps.json
+C:\git\Rise Media\risems-core-extensions\tools\SignTool\bin\Debug\net10.0\SignTool.runtimeconfig.json
+C:\git\Rise Media\risems-core-extensions\tools\SignTool\bin\Debug\net10.0\SignTool.runtimeconfig.dev.json
+C:\git\Rise Media\risems-core-extensions\tools\SignTool\bin\Debug\net10.0\SignTool.dll
+C:\git\Rise Media\risems-core-extensions\tools\SignTool\bin\Debug\net10.0\SignTool.pdb
+C:\git\Rise Media\risems-core-extensions\tools\SignTool\obj\Debug\net10.0\SignTool.GeneratedMSBuildEditorConfig.editorconfig
+C:\git\Rise Media\risems-core-extensions\tools\SignTool\obj\Debug\net10.0\SignTool.AssemblyInfoInputs.cache
+C:\git\Rise Media\risems-core-extensions\tools\SignTool\obj\Debug\net10.0\SignTool.AssemblyInfo.cs
+C:\git\Rise Media\risems-core-extensions\tools\SignTool\obj\Debug\net10.0\SignTool.csproj.CoreCompileInputs.cache
+C:\git\Rise Media\risems-core-extensions\tools\SignTool\obj\Debug\net10.0\SignTool.sourcelink.json
+C:\git\Rise Media\risems-core-extensions\tools\SignTool\obj\Debug\net10.0\SignTool.dll
+C:\git\Rise Media\risems-core-extensions\tools\SignTool\obj\Debug\net10.0\refint\SignTool.dll
+C:\git\Rise Media\risems-core-extensions\tools\SignTool\obj\Debug\net10.0\SignTool.pdb
+C:\git\Rise Media\risems-core-extensions\tools\SignTool\obj\Debug\net10.0\SignTool.genruntimeconfig.cache
+C:\git\Rise Media\risems-core-extensions\tools\SignTool\obj\Debug\net10.0\ref\SignTool.dll
+C:\git\Rise Media\risems-core-extensions\tools\SignTool\obj\Debug\net10.0\SignTool.csproj.Up2Date
