@@ -50,9 +50,9 @@ public sealed class PropertiesWindow : Window
             FontFamily = UiHelpers.Theme<FontFamily>("ContentControlThemeFontFamily"),
             };
 
-        detailsItem = new SegmentedItem { Content = "Details", Tag = "Details" };
-        lyricsItem = new SegmentedItem { Content = "Lyrics", Tag = "Lyrics" };
-        var fileItem = new SegmentedItem { Content = "File", Tag = "File" };
+        detailsItem = new SegmentedItem { Content = "Details", Tag = "Details", Icon = new FontIcon { Glyph = "\uE946" } };
+        lyricsItem = new SegmentedItem { Content = "Lyrics", Tag = "Lyrics", Icon = new FontIcon { Glyph = "\uF12E" } };
+        var fileItem = new SegmentedItem { Content = "File", Tag = "File", Icon = new FontIcon { Glyph = "\uE130" } };
 
         navigation = new Segmented
         {
