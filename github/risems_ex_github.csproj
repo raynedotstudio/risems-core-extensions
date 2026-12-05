@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\Rise-Media-Player\Directory.Build.props" />
+  <PropertyGroup>
+	<RootNamespace>Rise.GitHub</RootNamespace>
+	<AssemblyName>risems_ex_github</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+	<ProjectReference Include="..\..\Rise-Media-Player\risems_ex_contracts\risems_ex_contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+	<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+  </ItemGroup>
+  <Target Name="PackageRisex" AfterTargets="Build">
+	<PropertyGroup>
+	  <RisexStaging>$(OutDir)risex\</RisexStaging>
+	  <RisexFile>$(MSBuildProjectDirectory)\dist\risems-ex-github.risex</RisexFile>
+	</PropertyGroup>
+	<RemoveDir Directories="$(RisexStaging)" />
+	<ItemGroup>
+	  <RisexFiles Include="$(OutDir)risems_ex_github.dll;$(OutDir)risems_ex_contracts.dll" />
+	</ItemGroup>
+	<Copy SourceFiles="@(RisexFiles)" DestinationFolder="$(RisexStaging)" SkipUnchangedFiles="true" Condition="Exists('%(RisexFiles.FullPath)')" />
+	<Copy SourceFiles="manifest.json" DestinationFolder="$(RisexStaging)" />
+	<Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\tools\Sign-Risex.ps1&quot; -StagingDirectory &quot;$(RisexStaging.TrimEnd('\'))&quot;" />
+	<MakeDir Directories="$(MSBuildProjectDirectory)\dist" />
+	<Delete Files="$(RisexFile)" />
+	<ZipDirectory SourceDirectory="$(RisexStaging)" DestinationFile="$(RisexFile)" />
+  </Target></Project>

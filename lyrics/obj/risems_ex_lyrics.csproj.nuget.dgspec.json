@@ -57,23 +57,11 @@
           "centralPackageVersions": {
             "CommunityToolkit.Diagnostics": "8.4.2",
             "CommunityToolkit.Mvvm": "8.4.2",
-            "CommunityToolkit.WinUI.Animations": "8.2.251219",
-            "CommunityToolkit.WinUI.Behaviors": "8.2.251219",
-            "CommunityToolkit.WinUI.Controls.Primitives": "8.2.251219",
             "CommunityToolkit.WinUI.Controls.Segmented": "8.2.251219",
             "CommunityToolkit.WinUI.Controls.SettingsControls": "8.2.251219",
             "CommunityToolkit.WinUI.Controls.Sizers": "8.2.251219",
-            "CommunityToolkit.WinUI.Converters": "8.2.251219",
-            "CommunityToolkit.WinUI.Extensions": "8.2.251219",
-            "Microsoft.Data.Sqlite": "10.0.0",
-            "Microsoft.Extensions.DependencyInjection": "10.0.0",
-            "Microsoft.Extensions.Logging": "10.0.0",
-            "Microsoft.Extensions.Logging.Debug": "10.0.0",
             "Microsoft.WindowsAppSDK": "2.7.0",
-            "Microsoft.Xaml.Behaviors.WinUI.Managed": "3.0.1",
             "MSTest": "3.9.3",
-            "SQLitePCLRaw.lib.e_sqlite3": "2.1.14",
-            "System.Drawing.Common": "9.0.0",
             "TagLibSharp": "2.3.0"
           },
           "imports": [

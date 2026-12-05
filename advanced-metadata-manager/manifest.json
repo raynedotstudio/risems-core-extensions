@@ -1,9 +1,9 @@
 {
   "id": "risems-ex-amm",
   "name": "Advanced Metadata Manager",
-  "version":  "0.1.2.0",
+  "version": "0.1.2.1",
   "apiVersion": 1,
   "entry": "risems-ex-amm.dll",
   "provider": "Rise.Amm.AmmProvider",
-  "glyph": "E8F1"
+  "glyph": "F0E3"
 }
