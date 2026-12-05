@@ -1,7 +1,7 @@
 {
   "id": "risems-ex-visualiser",
   "name": "Visualiser",
-  "version": "0.1.0.1",
+  "version": "0.1.0.2",
   "apiVersion": 1,
   "entry": "risems_ex_visualiser.dll",
   "provider": "Rise.Visualiser.VisualiserRenderer",

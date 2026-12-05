@@ -1,13 +1,13 @@
 {
     "id":  "risems-ex-visualiser",
     "name":  "Visualiser",
-    "version":  "0.1.0.1",
+    "version":  "0.1.0.2",
     "apiVersion":  1,
     "entry":  "risems_ex_visualiser.dll",
     "provider":  "Rise.Visualiser.VisualiserRenderer",
     "glyph":  "EDA8",
     "files":  {
-                  "risems_ex_contracts.dll":  "E1D434FCF797EDA8ADE1BA8313894827F10811DB9F75914DF4E07527975B8659",
-                  "risems_ex_visualiser.dll":  "68E21BBE8E99D746BDBCE985397969B2EFF7825AD865A93DD59C31A068C325C2"
+                  "risems_ex_contracts.dll":  "151C66FB44D3C4A848FE95D45D8786F3AD2AD67A538210B349FE85A02424C278",
+                  "risems_ex_visualiser.dll":  "5B596E4867A1B04A88B7E69D9F7C495EA6D0DD690210C3EB08D0DC4832D3132A"
               }
 }

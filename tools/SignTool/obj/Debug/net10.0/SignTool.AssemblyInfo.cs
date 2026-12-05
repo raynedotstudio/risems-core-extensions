@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SignTool")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a695675a5d6b62eb3e7ca8b0bdd452df67004124")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+869c82198fe8dafb33fd77beb58e6fa83285d1a5")]
 [assembly: System.Reflection.AssemblyProductAttribute("SignTool")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SignTool")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
