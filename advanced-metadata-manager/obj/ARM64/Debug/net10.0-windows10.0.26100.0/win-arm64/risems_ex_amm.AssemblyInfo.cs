@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("risems-ex-amm")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+531635849d2940a8cfacf83a8511e83a91badfca")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bb0f7ca58dcd7cca4ea50c98ffc02342f0bf914d")]
 [assembly: System.Reflection.AssemblyProductAttribute("risems-ex-amm")]
 [assembly: System.Reflection.AssemblyTitleAttribute("risems-ex-amm")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

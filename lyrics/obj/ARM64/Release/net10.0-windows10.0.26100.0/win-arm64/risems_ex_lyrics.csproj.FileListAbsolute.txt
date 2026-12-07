@@ -4,8 +4,6 @@ C:\git\Rise Media\risems-core-extensions\lyrics\bin\ARM64\Release\net10.0-window
 C:\git\Rise Media\risems-core-extensions\lyrics\bin\ARM64\Release\net10.0-windows10.0.26100.0\win-arm64\risems_ex_lyrics.pri
 C:\git\Rise Media\risems-core-extensions\lyrics\bin\ARM64\Release\net10.0-windows10.0.26100.0\win-arm64\Microsoft.Web.WebView2.Core.dll
 C:\git\Rise Media\risems-core-extensions\lyrics\bin\ARM64\Release\net10.0-windows10.0.26100.0\win-arm64\Microsoft.Web.WebView2.Core.Projection.dll
-C:\git\Rise Media\risems-core-extensions\lyrics\bin\ARM64\Release\net10.0-windows10.0.26100.0\win-arm64\risems_ex_contracts.dll
-C:\git\Rise Media\risems-core-extensions\lyrics\bin\ARM64\Release\net10.0-windows10.0.26100.0\win-arm64\risems_ex_contracts.pdb
 C:\git\Rise Media\risems-core-extensions\lyrics\obj\ARM64\Release\net10.0-windows10.0.26100.0\win-arm64\risems_ex_lyrics.csproj.AssemblyReference.cache
 C:\git\Rise Media\risems-core-extensions\lyrics\obj\ARM64\Release\net10.0-windows10.0.26100.0\win-arm64\risems_ex_lyrics.GeneratedMSBuildEditorConfig.editorconfig
 C:\git\Rise Media\risems-core-extensions\lyrics\obj\ARM64\Release\net10.0-windows10.0.26100.0\win-arm64\risems_ex_lyrics.AssemblyInfoInputs.cache
@@ -32,3 +30,5 @@ C:\git\Rise Media\risems-core-extensions\lyrics\obj\ARM64\Release\net10.0-window
 C:\git\Rise Media\risems-core-extensions\lyrics\obj\ARM64\Release\net10.0-windows10.0.26100.0\win-arm64\qualifiers.txt
 C:\git\Rise Media\risems-core-extensions\lyrics\obj\ARM64\Release\net10.0-windows10.0.26100.0\win-arm64\qualifiers.txt.intermediate
 C:\git\Rise Media\risems-core-extensions\lyrics\obj\ARM64\Release\net10.0-windows10.0.26100.0\win-arm64\MultipleQualifiersPerDimensionFound.txt
+C:\git\Rise Media\risems-core-extensions\lyrics\bin\ARM64\Release\net10.0-windows10.0.26100.0\win-arm64\Rise.Extensibility.dll
+C:\git\Rise Media\risems-core-extensions\lyrics\bin\ARM64\Release\net10.0-windows10.0.26100.0\win-arm64\Rise.Extensibility.pdb

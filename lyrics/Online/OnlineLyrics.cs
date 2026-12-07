@@ -77,7 +77,7 @@ public static class OnlineLyrics
             var lines = LrcParser.Parse(synced);
             return lines.Count == 0 ? null : new Result(lines, synced);
         }
-        catch
+        catch (Exception ex)
         {
             return null;
         }

@@ -10,7 +10,7 @@
       "risems_ex_github/1.0.0": {
         "dependencies": {
           "Microsoft.WindowsAppSDK": "2.7.0",
-          "risems_ex_contracts": "1.0.0",
+          "Rise.Extensibility": "1.0.0",
           "Microsoft.Web.WebView2.Core.Projection": "1.0.3719.77",
           "runtimepack.Microsoft.Windows.SDK.NET.Ref": "10.0.26100.87"
         },
@@ -280,9 +280,9 @@
           }
         }
       },
-      "risems_ex_contracts/1.0.0": {
+      "Rise.Extensibility/1.0.0": {
         "runtime": {
-          "risems_ex_contracts.dll": {
+          "Rise.Extensibility.dll": {
             "assemblyVersion": "1.0.0.0",
             "fileVersion": "1.0.0.0"
           }
@@ -386,7 +386,7 @@
       "path": "system.numerics.tensors/9.0.0",
       "hashPath": "system.numerics.tensors.9.0.0.nupkg.sha512"
     },
-    "risems_ex_contracts/1.0.0": {
+    "Rise.Extensibility/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

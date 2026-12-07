@@ -1,0 +1,13 @@
+{
+    "id":  "risems-ex-lyrics",
+    "name":  "Lyrics",
+    "version":  "0.2.1.5",
+    "apiVersion":  2,
+    "entry":  "risems_ex_lyrics.dll",
+    "glyph":  "F12E",
+    "files":  {
+                  "Rise.Extensibility.dll":  "8F740D1ADE0A322E190A041499970E364AA6ED9876F4B181DD514AA3EE6B6FA9",
+                  "risems_ex_lyrics.dll":  "B8C620C43E3562FBB98B6DCA74E00703EBBD891FFD2580CB18B211638CBCCF57",
+                  "TagLibSharp.dll":  "DAD93B152D55CF6A58B2037BCF9DD34B45D87761FE5ED61A232B3D4641D2A5D3"
+              }
+}

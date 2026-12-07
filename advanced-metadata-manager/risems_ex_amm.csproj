@@ -8,7 +8,7 @@
     <InternalsVisibleTo Include="Rise.Tests" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Rise-Media-Player\risems_ex_contracts\risems_ex_contracts.csproj" />
+    <ProjectReference Include="..\..\Rise-Media-Player\extensibility\Rise.Extensibility\Rise.Extensibility.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
@@ -18,22 +18,22 @@
   </ItemGroup>
   <Target Name="PackageRisex" AfterTargets="Build">
     <PropertyGroup>
-      <RisexStaging>$(OutDir)risex\</RisexStaging>
-      <RisexFile>$(MSBuildProjectDirectory)\dist\risems-ex-amm.risex</RisexFile>
+      <RmpxStaging>$(OutDir)rmpx\</RmpxStaging>
+      <RmpxFile>$(MSBuildProjectDirectory)\dist\risems-ex-amm.rmpx</RmpxFile>
     </PropertyGroup>
-    <RemoveDir Directories="$(RisexStaging)" />
+    <RemoveDir Directories="$(RmpxStaging)" />
     <ItemGroup>
-      <RisexFiles Include="$(OutDir)risems-ex-amm.dll;$(OutDir)risems_ex_contracts.dll" />
-      <RisexFiles Include="$(NuGetPackageRoot)taglibsharp\2.3.0\lib\netstandard2.0\TagLibSharp.dll" />
-      <RisexFiles Include="$(NuGetPackageRoot)communitytoolkit.winui.controls.segmented\8.2.251219\lib\net9.0-windows10.0.19041\CommunityToolkit.WinUI.Controls.Segmented.dll" />
-      <RisexFiles Include="Assets\convert.ico;Assets\properties.ico" />
+      <RmpxFiles Include="$(OutDir)risems-ex-amm.dll;$(OutDir)Rise.Extensibility.dll" />
+      <RmpxFiles Include="$(NuGetPackageRoot)taglibsharp\2.3.0\lib\netstandard2.0\TagLibSharp.dll" />
+      <RmpxFiles Include="$(NuGetPackageRoot)communitytoolkit.winui.controls.segmented\8.2.251219\lib\net9.0-windows10.0.19041\CommunityToolkit.WinUI.Controls.Segmented.dll" />
+      <RmpxFiles Include="Assets\convert.ico;Assets\properties.ico" />
     </ItemGroup>
-    <Copy SourceFiles="@(RisexFiles)" DestinationFolder="$(RisexStaging)" SkipUnchangedFiles="true" Condition="Exists('%(RisexFiles.FullPath)')" />
-    <Copy SourceFiles="manifest.json" DestinationFolder="$(RisexStaging)" />
-    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\tools\Sign-Risex.ps1&quot; -StagingDirectory &quot;$(RisexStaging.TrimEnd('\'))&quot;" />
+    <Copy SourceFiles="@(RmpxFiles)" DestinationFolder="$(RmpxStaging)" SkipUnchangedFiles="true" Condition="Exists('%(RmpxFiles.FullPath)')" />
+    <Copy SourceFiles="manifest.json" DestinationFolder="$(RmpxStaging)" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\tools\Sign-Rmpx.ps1&quot; -StagingDirectory &quot;$(RmpxStaging.TrimEnd('\'))&quot;" />
     <MakeDir Directories="$(MSBuildProjectDirectory)\dist" />
-    <Delete Files="$(RisexFile)" />
-    <ZipDirectory SourceDirectory="$(RisexStaging)" DestinationFile="$(RisexFile)" />
+    <Delete Files="$(RmpxFile)" />
+    <ZipDirectory SourceDirectory="$(RmpxStaging)" DestinationFile="$(RmpxFile)" />
   </Target>
 </Project>
 

@@ -1,0 +1,12 @@
+{
+    "id":  "risems-ex-visualiser",
+    "name":  "Visualiser",
+    "version":  "0.1.0.2",
+    "apiVersion":  2,
+    "entry":  "risems_ex_visualiser.dll",
+    "glyph":  "EDA8",
+    "files":  {
+                  "Rise.Extensibility.dll":  "E8CFE67F910E9AFB097579DF61ADC8F94B1BB3AF4510A8CDD486AFEA59BF271B",
+                  "risems_ex_visualiser.dll":  "7173AA35FC7E002E0221020A9542522DE96694C144D45461B7D64307CFC2344D"
+              }
+}

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("risems_ex_github")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a695675a5d6b62eb3e7ca8b0bdd452df67004124")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bb0f7ca58dcd7cca4ea50c98ffc02342f0bf914d")]
 [assembly: System.Reflection.AssemblyProductAttribute("risems_ex_github")]
 [assembly: System.Reflection.AssemblyTitleAttribute("risems_ex_github")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -8,7 +8,6 @@ using System;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
-using Rise.Lyrics;
 
 namespace Rise.Amm;
 
@@ -31,12 +30,12 @@ public sealed class PropertiesWindow : Window
 
     public PropertiesWindow(
         MediaTagData data,
-        Func<IntPtr, IMediaPropertyStorage> storageFactory,
+        AmmHostServices host,
         Func<MediaTagUpdate, Task<(bool Success, string? Error)>> saveAsync,
-        ILyricsProvider? lyricsProvider)
+        bool lyricsAvailable)
     {
         var handle = WinRT.Interop.WindowNative.GetWindowHandle(this);
-        ViewModel = new SongPropertiesViewModel(data, storageFactory(handle), saveAsync, lyricsProvider);
+        ViewModel = new SongPropertiesViewModel(data, host, saveAsync, lyricsAvailable);
         ViewModel.SaveSucceeded += OnSaveSucceeded;
         ViewModel.SaveFailed += OnSaveFailed;
 
@@ -146,7 +145,7 @@ public sealed class PropertiesWindow : Window
             presenter.PreferredMinimumHeight = height;
         }
 
-        lyricsItem.Visibility = lyricsProvider != null && ViewModel.SupportsEmbeddedLyrics ? Visibility.Visible : Visibility.Collapsed;
+        lyricsItem.Visibility = lyricsAvailable && ViewModel.SupportsEmbeddedLyrics ? Visibility.Visible : Visibility.Collapsed;
         Closed += OnClosed;
         if (Content is FrameworkElement rootElement)
             rootElement.Loaded += OnRootLoaded;

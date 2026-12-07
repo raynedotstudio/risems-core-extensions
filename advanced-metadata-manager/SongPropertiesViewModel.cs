@@ -1,6 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Rise.Lyrics;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -23,9 +22,9 @@ public sealed partial class SongPropertiesViewModel : ObservableObject
         @"<\d{1,3}:\d{2}(?:[.:]\d{1,3})?>",
         RegexOptions.Compiled);
 
-    private readonly IMediaPropertyStorage storage;
+    private readonly AmmHostServices host;
     private readonly Func<MediaTagUpdate, Task<(bool Success, string? Error)>> saveAsync;
-    private readonly ILyricsProvider? lyricsProvider;
+    private readonly bool lyricsAvailable;
     private bool artworkChanged;
     private bool lyricsChanged;
     private bool datesChanged;
@@ -35,13 +34,13 @@ public sealed partial class SongPropertiesViewModel : ObservableObject
 
     public SongPropertiesViewModel(
         MediaTagData data,
-        IMediaPropertyStorage storage,
+        AmmHostServices host,
         Func<MediaTagUpdate, Task<(bool Success, string? Error)>> saveAsync,
-        ILyricsProvider? lyricsProvider)
+        bool lyricsAvailable)
     {
-        this.storage = storage;
+        this.host = host;
         this.saveAsync = saveAsync;
-        this.lyricsProvider = lyricsProvider;
+        this.lyricsAvailable = lyricsAvailable;
 
         PathLocation = data.Path;
         IsLocal = data.IsLocal;
@@ -72,7 +71,7 @@ public sealed partial class SongPropertiesViewModel : ObservableObject
         Comment = data.Comment;
         Filename = data.Filename;
         Extension = data.Extension;
-        OpensWith = data.IsLocal ? storage.GetDefaultAppName(data.Path) : data.OpensWith;
+        OpensWith = data.OpensWith;
         Location = data.Location;
         Size = data.Size;
 
@@ -197,7 +196,7 @@ public sealed partial class SongPropertiesViewModel : ObservableObject
     private async Task PickArtworkAsync()
     {
         if (!IsLocal || IsVideo) return;
-        var bytes = await storage.PickArtworkAsync();
+        var bytes = await host.PickArtworkAsync();
         if (bytes == null || bytes.Length == 0) return;
         Artwork = bytes;
         artworkChanged = true;
@@ -208,14 +207,14 @@ public sealed partial class SongPropertiesViewModel : ObservableObject
     {
         if (Artwork == null || Artwork.Length == 0) return;
         var suggested = string.IsNullOrWhiteSpace(Album) ? Title : Album;
-        await storage.ExportArtworkAsync(Artwork, string.IsNullOrWhiteSpace(suggested) ? "Cover" : suggested);
+        await host.ExportArtworkAsync(Artwork, string.IsNullOrWhiteSpace(suggested) ? "Cover" : suggested);
     }
 
     [RelayCommand]
     private async Task ImportLrcLyricsAsync()
     {
         if (!SupportsEmbeddedLyrics) return;
-        var content = await storage.PickLrcLyricsAsync();
+        var content = await host.PickLrcLyricsAsync();
         if (content == null) return;
         Lyrics = content;
         lyricsChanged = true;
@@ -233,9 +232,9 @@ public sealed partial class SongPropertiesViewModel : ObservableObject
     [RelayCommand]
     private async Task FetchOnlineLyricsAsync()
     {
-        if (!SupportsEmbeddedLyrics || lyricsProvider == null) return;
+        if (!SupportsEmbeddedLyrics || !lyricsAvailable) return;
 
-        var unison = await lyricsProvider.FetchUnisonAsync(Title, Artist, Album, null);
+        var unison = await host.FetchUnisonLyricsAsync(Title, Artist, Album, null);
         if (unison != null && unison.Lines.Count > 0)
         {
             EditorLyrics = BuildLrcText(unison.Lines);
@@ -243,7 +242,7 @@ public sealed partial class SongPropertiesViewModel : ObservableObject
             return;
         }
 
-        var lrclib = await lyricsProvider.FetchLrclibAsync(Title, Artist, Album, 0);
+        var lrclib = await host.FetchLrclibLyricsAsync(Title, Artist, Album, 0);
         if (lrclib != null)
         {
             EditorLyrics = lrclib.SyncedText;
@@ -254,7 +253,7 @@ public sealed partial class SongPropertiesViewModel : ObservableObject
         OnlineLyricsSource = "No online lyrics found";
     }
 
-    private static string BuildLrcText(IReadOnlyList<LyricLine> lines)
+    private static string BuildLrcText(IReadOnlyList<AmmLyricLine> lines)
     {
         var sb = new StringBuilder();
         foreach (var line in lines)
@@ -285,23 +284,19 @@ public sealed partial class SongPropertiesViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void OpenFileLocation()
-    {
-        if (IsLocal) storage.OpenFileLocation(PathLocation);
-    }
+    private Task OpenFileLocationAsync() =>
+        IsLocal ? host.OpenFileLocationAsync(PathLocation) : Task.CompletedTask;
 
     [RelayCommand]
-    private void OpenWindowsProperties()
-    {
-        if (IsLocal) storage.OpenWindowsProperties(PathLocation);
-    }
+    private Task OpenWindowsPropertiesAsync() =>
+        IsLocal ? host.OpenWindowsPropertiesAsync(PathLocation) : Task.CompletedTask;
 
     [RelayCommand]
-    private void ChangeOpensWith()
+    private async Task ChangeOpensWithAsync()
     {
         if (!IsLocal) return;
-        storage.OpenWithDialog(PathLocation);
-        OpensWith = storage.GetDefaultAppName(PathLocation);
+        await host.OpenWithDialogAsync(PathLocation);
+        OpensWith = await host.GetDefaultAppNameAsync(PathLocation);
     }
 
     [RelayCommand(CanExecute = nameof(CanSave))]

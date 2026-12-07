@@ -523,14 +523,14 @@
           }
         }
       },
-      "risems_ex_contracts/1.0.0": {
+      "Rise.Extensibility/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "compile": {
-          "bin/placeholder/risems_ex_contracts.dll": {}
+          "bin/placeholder/Rise.Extensibility.dll": {}
         },
         "runtime": {
-          "bin/placeholder/risems_ex_contracts.dll": {}
+          "bin/placeholder/Rise.Extensibility.dll": {}
         }
       }
     },
@@ -982,14 +982,14 @@
           }
         }
       },
-      "risems_ex_contracts/1.0.0": {
+      "Rise.Extensibility/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "compile": {
-          "bin/placeholder/risems_ex_contracts.dll": {}
+          "bin/placeholder/Rise.Extensibility.dll": {}
         },
         "runtime": {
-          "bin/placeholder/risems_ex_contracts.dll": {}
+          "bin/placeholder/Rise.Extensibility.dll": {}
         }
       }
     },
@@ -1441,14 +1441,14 @@
           }
         }
       },
-      "risems_ex_contracts/1.0.0": {
+      "Rise.Extensibility/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "compile": {
-          "bin/placeholder/risems_ex_contracts.dll": {}
+          "bin/placeholder/Rise.Extensibility.dll": {}
         },
         "runtime": {
-          "bin/placeholder/risems_ex_contracts.dll": {}
+          "bin/placeholder/Rise.Extensibility.dll": {}
         }
       }
     },
@@ -1895,14 +1895,14 @@
           }
         }
       },
-      "risems_ex_contracts/1.0.0": {
+      "Rise.Extensibility/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "compile": {
-          "bin/placeholder/risems_ex_contracts.dll": {}
+          "bin/placeholder/Rise.Extensibility.dll": {}
         },
         "runtime": {
-          "bin/placeholder/risems_ex_contracts.dll": {}
+          "bin/placeholder/Rise.Extensibility.dll": {}
         }
       }
     }
@@ -4081,10 +4081,10 @@
         "taglibsharp.nuspec"
       ]
     },
-    "risems_ex_contracts/1.0.0": {
+    "Rise.Extensibility/1.0.0": {
       "type": "project",
-      "path": "../../Rise-Media-Player/risems_ex_contracts/risems_ex_contracts.csproj",
-      "msbuildProject": "../../Rise-Media-Player/risems_ex_contracts/risems_ex_contracts.csproj"
+      "path": "../../Rise-Media-Player/extensibility/Rise.Extensibility/Rise.Extensibility.csproj",
+      "msbuildProject": "../../Rise-Media-Player/extensibility/Rise.Extensibility/Rise.Extensibility.csproj"
     }
   },
   "projectFileDependencyGroups": {
@@ -4092,8 +4092,8 @@
       "CommunityToolkit.Mvvm >= 8.4.2",
       "CommunityToolkit.WinUI.Controls.Segmented >= 8.2.251219",
       "Microsoft.WindowsAppSDK >= 2.7.0",
-      "TagLibSharp >= 2.3.0",
-      "risems_ex_contracts >= 1.0.0"
+      "Rise.Extensibility >= 1.0.0",
+      "TagLibSharp >= 2.3.0"
     ]
   },
   "packageFolders": {
@@ -4130,8 +4130,8 @@
           "framework": "net10.0-windows10.0.26100",
           "targetAlias": "net10.0-windows10.0.26100.0",
           "projectReferences": {
-            "C:\\git\\Rise Media\\Rise-Media-Player\\risems_ex_contracts\\risems_ex_contracts.csproj": {
-              "projectPath": "C:\\git\\Rise Media\\Rise-Media-Player\\risems_ex_contracts\\risems_ex_contracts.csproj"
+            "C:\\git\\Rise Media\\Rise-Media-Player\\extensibility\\Rise.Extensibility\\Rise.Extensibility.csproj": {
+              "projectPath": "C:\\git\\Rise Media\\Rise-Media-Player\\extensibility\\Rise.Extensibility\\Rise.Extensibility.csproj"
             }
           }
         }

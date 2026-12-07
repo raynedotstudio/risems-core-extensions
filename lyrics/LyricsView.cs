@@ -14,9 +14,19 @@ using Windows.Foundation;
 namespace Rise.Lyrics;
 
 // Renders the synced lyrics panel. Built in code so the extension does not need XAML compilation.
-public sealed class LyricsView : Grid, ILyricsActivation
+// State arrives as JSON from the player and seeks are sent back through the seek callback.
+internal sealed class LyricsView : Grid
 {
-    private readonly ILyricsHost host;
+    private readonly Action<long> seek;
+    private readonly Func<long> position;
+    private IReadOnlyList<LyricLineDto> displayLines = Array.Empty<LyricLineDto>();
+    private bool isLoading;
+    private bool hasMedia;
+    private string source = "";
+    private string videoId = "";
+    private string submitter = "";
+    private string submitterKeyId = "";
+    private int activeIndex = -1;
     private readonly StackPanel stack = new() { Spacing = 2, Padding = new Thickness(0, 4, 0, 16) };
     private readonly ScrollViewer scroll = new()
     {
@@ -51,23 +61,24 @@ public sealed class LyricsView : Grid, ILyricsActivation
     private readonly DispatcherQueueTimer highlightTimer;
     private readonly DispatcherQueueTimer scrollIdleTimer;
     private readonly List<LyricVisual> visuals = new();
-    private LyricLine? lastAnimated;
+    private int lastAnimatedIndex = -2;
     private bool userScrolling;
     private bool open;
 
     private sealed class WordVisual
     {
-        public required LyricWord Word { get; init; }
+        public required LyricWordDto Word { get; init; }
         public required TextBlock Block { get; init; }
         public required CompositeTransform Transform { get; init; }
         public bool IsLit { get; set; }
     }
 
-    private sealed record LyricVisual(LyricLine Line, Border RowHost, FrameworkElement Container, ScaleTransform Scale, List<WordVisual> Words);
+    private sealed record LyricVisual(LyricLineDto Line, Border RowHost, FrameworkElement Container, ScaleTransform Scale, List<WordVisual> Words);
 
-    public LyricsView(ILyricsHost host)
+    internal LyricsView(Action<long> seek, Func<long> position)
     {
-        this.host = host;
+        this.seek = seek;
+        this.position = position;
         RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
@@ -96,21 +107,34 @@ public sealed class LyricsView : Grid, ILyricsActivation
         scrollIdleTimer.IsRepeating = false;
         scrollIdleTimer.Tick += (_, _) => SetUserScrolling(false);
 
-        host.Changed += (_, _) => OnHostChanged();
-        host.ActiveLineChanged += (_, line) => OnActiveLineChanged(line);
         Unloaded += (_, _) => highlightTimer.Stop();
         Rebuild();
     }
 
-    // The host calls this when the panel opens or closes. Rebuilds are deferred until the panel is open.
-    public void SetActive(bool active)
+    // Applies a state snapshot from the player. Rebuilds are deferred until the panel is open.
+    internal void ApplyState(LyricsStateDto state)
+    {
+        displayLines = state.DisplayLines;
+        isLoading = state.IsLoading;
+        hasMedia = state.HasMedia;
+        source = state.Source;
+        videoId = state.VideoId;
+        submitter = state.Submitter;
+        submitterKeyId = state.SubmitterKeyId;
+        if (open) Rebuild();
+    }
+
+    // Called when the player reports a new active line, by index into the display lines.
+    internal void ApplyActive(int index) => AnimateActive(index);
+
+    // Opens or closes the panel. Highlighting runs only while it is open.
+    internal void SetActive(bool active)
     {
         open = active;
         if (active)
         {
             Rebuild();
             highlightTimer.Start();
-            AnimateActive(host.ActiveLine);
         }
         else
         {
@@ -118,29 +142,23 @@ public sealed class LyricsView : Grid, ILyricsActivation
         }
     }
 
-    private void OnHostChanged()
-    {
-        if (open) Rebuild();
-    }
-
     private void UpdateAttribution()
     {
-        var source = host.Source;
         attribution.Visibility = string.IsNullOrEmpty(source) ? Visibility.Collapsed : Visibility.Visible;
         attribution.Inlines.Clear();
         if (string.IsNullOrEmpty(source)) return;
 
-        if (host.VideoId.Length > 0 && source == "Lyrics from Unison")
+        if (videoId.Length > 0 && source == "Lyrics from Unison")
         {
             attribution.Inlines.Add(new Run { Text = "Lyrics from " });
-            attribution.Inlines.Add(CreateLink("Unison", $"https://unison.betterlyrics.org/song/{host.VideoId}"));
-            if (host.Submitter.Length > 0)
+            attribution.Inlines.Add(CreateLink("Unison", $"https://unison.betterlyrics.org/song/{videoId}"));
+            if (submitter.Length > 0)
             {
                 attribution.Inlines.Add(new Run { Text = " \u00B7 submitted by " });
-                var curator = host.SubmitterKeyId.Length > 0
-                    ? $"https://unison.betterlyrics.org/curator/{host.SubmitterKeyId}"
-                    : $"https://unison.betterlyrics.org/song/{host.VideoId}";
-                attribution.Inlines.Add(CreateLink(host.Submitter, curator));
+                var curator = submitterKeyId.Length > 0
+                    ? $"https://unison.betterlyrics.org/curator/{submitterKeyId}"
+                    : $"https://unison.betterlyrics.org/song/{videoId}";
+                attribution.Inlines.Add(CreateLink(submitter, curator));
             }
             return;
         }
@@ -159,13 +177,13 @@ public sealed class LyricsView : Grid, ILyricsActivation
     {
         stack.Children.Clear();
         visuals.Clear();
-        lastAnimated = null;
-        var hasLines = host.DisplayLines.Count > 0;
-        loading.Visibility = host.IsLoading ? Visibility.Visible : Visibility.Collapsed;
-        noLyrics.Visibility = !hasLines && !host.IsLoading ? Visibility.Visible : Visibility.Collapsed;
+        lastAnimatedIndex = -2;
+        var hasLines = displayLines.Count > 0;
+        loading.Visibility = isLoading ? Visibility.Visible : Visibility.Collapsed;
+        noLyrics.Visibility = !hasLines && !isLoading ? Visibility.Visible : Visibility.Collapsed;
         scroll.Visibility = hasLines ? Visibility.Visible : Visibility.Collapsed;
 
-        foreach (var line in host.DisplayLines)
+        foreach (var line in displayLines)
         {
             var scale = new ScaleTransform { ScaleX = 0.86, ScaleY = 0.86 };
             var isCredits = !line.HasTimestamp;
@@ -179,7 +197,7 @@ public sealed class LyricsView : Grid, ILyricsActivation
                     RenderTransformOrigin = new Point(0, 0.5),
                     RenderTransform = scale
                 };
-                foreach (var word in line.Words)
+                foreach (var word in line.Words ?? Array.Empty<LyricWordDto>())
                 {
                     var hasTrailingSpace = word.Text.Length > 0 && char.IsWhiteSpace(word.Text[^1]);
                     var display = word.Text.TrimEnd();
@@ -230,14 +248,14 @@ public sealed class LyricsView : Grid, ILyricsActivation
             rowHost.PointerPressed += (_, _) => rowHost.Background = pressedBg;
             rowHost.PointerReleased += (_, _) => rowHost.Background = hoverBg;
             if (line.HasTimestamp)
-                rowHost.Tapped += (_, _) => host.Seek(line.TimeMs);
+                rowHost.Tapped += (_, _) => seek(line.TimeMs);
 
             stack.Children.Add(rowHost);
             visuals.Add(new LyricVisual(line, rowHost, container, scale, words));
         }
 
         UpdateAttribution();
-        AnimateActive(host.ActiveLine);
+        AnimateActive(activeIndex);
     }
 
     // Only real user input marks scrolling; programmatic ChangeView calls for the active line must not.
@@ -259,25 +277,19 @@ public sealed class LyricsView : Grid, ILyricsActivation
     {
         if (userScrolling == scrolling) return;
         userScrolling = scrolling;
-        lastAnimated = null;
-        AnimateActive(host.ActiveLine);
+        lastAnimatedIndex = -2;
+        AnimateActive(activeIndex);
     }
 
-    // Called by the host when the active line changes.
-    public void OnActiveLineChanged(LyricLine? line) => AnimateActive(line);
-
-    private void AnimateActive(LyricLine? active)
+    private void AnimateActive(int active)
     {
-        if (ReferenceEquals(lastAnimated, active) && active != null) return;
-        lastAnimated = active;
+        activeIndex = active;
+        if (lastAnimatedIndex == active && active >= 0) return;
+        lastAnimatedIndex = active;
 
         var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
         var duration = new Duration(TimeSpan.FromMilliseconds(280));
         var storyboard = new Storyboard();
-
-        var activeIndex = -1;
-        for (var i = 0; i < visuals.Count; i++)
-            if (ReferenceEquals(visuals[i].Line, active)) { activeIndex = i; break; }
 
         Border? activeHost = null;
         for (var index = 0; index < visuals.Count; index++)
@@ -316,13 +328,17 @@ public sealed class LyricsView : Grid, ILyricsActivation
 
         if (activeHost != null && open && !userScrolling)
         {
-            try
+            // Scroll after the current layout pass; changing the offset mid-layout re-enters layout and can cycle.
+            DispatcherQueue.TryEnqueue(() =>
             {
-                var pt = activeHost.TransformToVisual(stack).TransformPoint(new Point(0, 0));
-                var topOffset = Math.Max(0, pt.Y - 4);
-                scroll.ChangeView(null, topOffset, null, disableAnimation: false);
-            }
-            catch { }
+                try
+                {
+                    var pt = activeHost.TransformToVisual(stack).TransformPoint(new Point(0, 0));
+                    var topOffset = Math.Max(0, pt.Y - 4);
+                    scroll.ChangeView(null, topOffset, null, disableAnimation: false);
+                }
+                catch { }
+            });
         }
     }
 
@@ -336,23 +352,18 @@ public sealed class LyricsView : Grid, ILyricsActivation
 
     private void UpdateWordHighlights()
     {
-        if (!host.HasMedia) return;
-        host.SyncPosition();
-        var active = host.ActiveLine;
-        if (active == null || !active.HasWordTiming) return;
+        if (!hasMedia) return;
+        if (activeIndex < 0 || activeIndex >= visuals.Count) return;
+        var visual = visuals[activeIndex];
+        if (!visual.Line.HasWordTiming) return;
 
-        var pos = host.PositionMs;
-        foreach (var visual in visuals)
+        var pos = position();
+        foreach (var w in visual.Words)
         {
-            if (!ReferenceEquals(visual.Line, active)) continue;
-            foreach (var w in visual.Words)
-            {
-                var shouldLight = w.Word.TimeMs <= pos + 80;
-                if (shouldLight == w.IsLit) continue;
-                w.IsLit = shouldLight;
-                AnimateWord(w, shouldLight);
-            }
-            break;
+            var shouldLight = w.Word.TimeMs <= pos + 80;
+            if (shouldLight == w.IsLit) continue;
+            w.IsLit = shouldLight;
+            AnimateWord(w, shouldLight);
         }
     }
 
@@ -389,7 +400,9 @@ public sealed class LyricsView : Grid, ILyricsActivation
                 rowHeight = Math.Max(rowHeight, sz.Height);
             }
             maxWidth = Math.Max(maxWidth, x);
-            return new Size(maxWidth, y + rowHeight);
+            // Never report more width than the parent offered, otherwise the parent re-measures and the layout can cycle.
+            var width = double.IsInfinity(availableSize.Width) ? maxWidth : Math.Min(maxWidth, availableSize.Width);
+            return new Size(width, y + rowHeight);
         }
 
         protected override Size ArrangeOverride(Size finalSize)

@@ -1,0 +1,12 @@
+{
+    "id":  "risems-ex-github",
+    "name":  "GitHub",
+    "version":  "0.1.0.1",
+    "apiVersion":  1,
+    "entry":  "risems_ex_github.dll",
+    "glyph":  "ED15",
+    "files":  {
+                  "Rise.Extensibility.dll":  "49F67BA1C830D94288167EA7E356BAAA999C11471AAC25FCA63A3EF64B7FCF8B",
+                  "risems_ex_github.dll":  "C3AF52D8A264EFD5363302E2D94F94E7CDB26DF4028E7A52532138C3AF7B451F"
+              }
+}

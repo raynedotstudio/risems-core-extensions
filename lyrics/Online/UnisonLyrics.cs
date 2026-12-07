@@ -68,7 +68,7 @@ public static class UnisonLyrics
             };
             return lines.Count == 0 ? null : new Result(lines, submitter, keyId, videoId);
         }
-        catch
+        catch (Exception ex)
         {
             return null;
         }

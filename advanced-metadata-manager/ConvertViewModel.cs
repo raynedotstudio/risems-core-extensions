@@ -11,8 +11,7 @@ namespace Rise.Amm;
 
 public sealed partial class ConvertViewModel : ObservableObject
 {
-    private readonly IMediaPropertyStorage storage;
-    private readonly IMediaConverter converter;
+    private readonly AmmHostServices host;
     private CancellationTokenSource? convertCts;
     private Stopwatch? convertStopwatch;
 
@@ -22,11 +21,9 @@ public sealed partial class ConvertViewModel : ObservableObject
     public ConvertViewModel(
         string sourcePath,
         bool isVideo,
-        IMediaPropertyStorage storage,
-        IMediaConverter converter)
+        AmmHostServices host)
     {
-        this.storage = storage;
-        this.converter = converter;
+        this.host = host;
         SourcePath = sourcePath;
         SourceName = Path.GetFileName(sourcePath);
         IsVideo = isVideo;
@@ -151,7 +148,7 @@ public sealed partial class ConvertViewModel : ObservableObject
         var baseName = Path.GetFileNameWithoutExtension(DestinationPath);
         if (string.IsNullOrWhiteSpace(baseName))
             baseName = Path.GetFileNameWithoutExtension(SourcePath) + "-converted";
-        var picked = await storage.PickSaveDestinationAsync(baseName, SelectedProfile.Extension, SelectedProfile.Name);
+        var picked = await host.PickSaveDestinationAsync(baseName, SelectedProfile.Extension, SelectedProfile.Name);
         if (!string.IsNullOrWhiteSpace(picked))
             DestinationPath = picked;
     }
@@ -164,7 +161,7 @@ public sealed partial class ConvertViewModel : ObservableObject
         ProgressValue = 0;
         convertStopwatch = Stopwatch.StartNew();
         convertCts = new CancellationTokenSource();
-        var progress = new Progress<double>(p => ProgressValue = Math.Clamp(p, 0, 100));
+        void OnProgress(double p) => ProgressValue = Math.Clamp(p, 0, 100);
 
         try
         {
@@ -174,7 +171,7 @@ public sealed partial class ConvertViewModel : ObservableObject
                 SelectedProfile,
                 Quality,
                 ShowDeinterlace && Deinterlace);
-            await converter.ConvertAsync(request, progress, convertCts.Token);
+            await host.ConvertAsync(request, OnProgress, convertCts.Token);
             MediaTagService.CopyMetadata(SourcePath, DestinationPath);
             ProgressValue = 100;
             IsCompleted = true;
@@ -199,17 +196,17 @@ public sealed partial class ConvertViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void OpenConvertedFile()
+    private async Task OpenConvertedFileAsync()
     {
         if (File.Exists(DestinationPath))
-            storage.OpenFile(DestinationPath);
+            await host.OpenFileAsync(DestinationPath);
     }
 
     [RelayCommand]
-    private void OpenConvertedLocation()
+    private async Task OpenConvertedLocationAsync()
     {
         if (File.Exists(DestinationPath))
-            storage.OpenFileLocation(DestinationPath);
+            await host.OpenFileLocationAsync(DestinationPath);
     }
 
     public void CancelOrStop() => convertCts?.Cancel();

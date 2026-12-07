@@ -4,11 +4,11 @@
     "version":  "0.1.0.3",
     "apiVersion":  1,
     "entry":  "risems_ex_lyrics.dll",
-    "provider":  "Rise.Lyrics.LyricsProvider",
+    "provider":  "Rise.Lyrics.LyricsExtension",
     "glyph":  "F12E",
     "files":  {
-                  "risems_ex_contracts.dll":  "151C66FB44D3C4A848FE95D45D8786F3AD2AD67A538210B349FE85A02424C278",
-                  "risems_ex_lyrics.dll":  "C976E3AB96DB62AB70D929B017E248CE3DB6A0D166C77766070566C3B8642693",
+                  "risems_ex_contracts.dll":  "121CDD535DE72B76A577A5267541C1B01CFAFF188F7EE8BB836899BD14535C91",
+                  "risems_ex_lyrics.dll":  "BC038DAF20E6D92CE78488DF5824DA5FF88844F6CE80CA51CD284667FA079AFE",
                   "TagLibSharp.dll":  "DAD93B152D55CF6A58B2037BCF9DD34B45D87761FE5ED61A232B3D4641D2A5D3"
               }
 }

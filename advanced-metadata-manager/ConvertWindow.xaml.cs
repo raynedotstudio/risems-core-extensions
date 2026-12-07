@@ -38,11 +38,10 @@ public sealed class ConvertWindow : Window
     public ConvertWindow(
         string sourcePath,
         bool isVideo,
-        Func<IntPtr, IMediaPropertyStorage> storageFactory,
-        IMediaConverter converter)
+        AmmHostServices host)
     {
         var handle = WinRT.Interop.WindowNative.GetWindowHandle(this);
-        ViewModel = new ConvertViewModel(sourcePath, isVideo, storageFactory(handle), converter);
+        ViewModel = new ConvertViewModel(sourcePath, isVideo, host);
         ViewModel.ConvertSucceeded += OnConvertSucceeded;
         ViewModel.ConvertFailed += OnConvertFailed;
 

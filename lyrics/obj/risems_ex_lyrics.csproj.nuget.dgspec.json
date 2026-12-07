@@ -4,14 +4,14 @@
     "C:\\git\\Rise Media\\risems-core-extensions\\lyrics\\risems_ex_lyrics.csproj": {}
   },
   "projects": {
-    "C:\\git\\Rise Media\\Rise-Media-Player\\risems_ex_contracts\\risems_ex_contracts.csproj": {
+    "C:\\git\\Rise Media\\Rise-Media-Player\\extensibility\\Rise.Extensibility\\Rise.Extensibility.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\git\\Rise Media\\Rise-Media-Player\\risems_ex_contracts\\risems_ex_contracts.csproj",
-        "projectName": "risems_ex_contracts",
-        "projectPath": "C:\\git\\Rise Media\\Rise-Media-Player\\risems_ex_contracts\\risems_ex_contracts.csproj",
+        "projectUniqueName": "C:\\git\\Rise Media\\Rise-Media-Player\\extensibility\\Rise.Extensibility\\Rise.Extensibility.csproj",
+        "projectName": "Rise.Extensibility",
+        "projectPath": "C:\\git\\Rise Media\\Rise-Media-Player\\extensibility\\Rise.Extensibility\\Rise.Extensibility.csproj",
         "packagesPath": "C:\\Users\\beattj04\\.nuget\\packages\\",
-        "outputPath": "C:\\git\\Rise Media\\Rise-Media-Player\\risems_ex_contracts\\obj\\",
+        "outputPath": "C:\\git\\Rise Media\\Rise-Media-Player\\extensibility\\Rise.Extensibility\\obj\\",
         "projectStyle": "PackageReference",
         "centralPackageVersionsManagementEnabled": true,
         "CentralPackageTransitivePinningEnabled": true,
@@ -444,8 +444,8 @@
             "framework": "net10.0-windows10.0.26100",
             "targetAlias": "net10.0-windows10.0.26100.0",
             "projectReferences": {
-              "C:\\git\\Rise Media\\Rise-Media-Player\\risems_ex_contracts\\risems_ex_contracts.csproj": {
-                "projectPath": "C:\\git\\Rise Media\\Rise-Media-Player\\risems_ex_contracts\\risems_ex_contracts.csproj"
+              "C:\\git\\Rise Media\\Rise-Media-Player\\extensibility\\Rise.Extensibility\\Rise.Extensibility.csproj": {
+                "projectPath": "C:\\git\\Rise Media\\Rise-Media-Player\\extensibility\\Rise.Extensibility\\Rise.Extensibility.csproj"
               }
             }
           }
